@@ -7,7 +7,7 @@ async function loadPartyList() {
         const response = await fetch("data.json");
 
         if (!response.ok) {
-            throw new Error("ไม่สามารถโหลดข้อมูล ส.ส. ได้");
+            throw new Error("ไม่สามารถโหลดข้อมูลผู้บริหารได้");
         }
 
         const members = await response.json();
@@ -36,7 +36,7 @@ async function loadPartyList() {
 
         container.innerHTML = `
             <p class="load-error">
-                ไม่สามารถโหลดข้อมูล ส.ส. ได้
+                ไม่สามารถโหลดข้อมูลผู้บริหารได้
             </p>
         `;
     }
