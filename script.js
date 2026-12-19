@@ -557,101 +557,86 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function loadPolicies() {
 
+        const grid = document.querySelector(".policy-grid");
+
+        if (!grid) return;
+
         try {
 
-            const res =
-                await fetch("/policy.json");
+            const response = await fetch("/policy/policy.json");
 
-
-            if (!res.ok) {
-                throw new Error(
-                    "ไม่สามารถโหลด policy.json ได้"
-                );
+            if (!response.ok) {
+                throw new Error("ไม่สามารถโหลด policy.json ได้");
             }
 
+            const policies = await response.json();
 
-            const data =
-                await res.json();
-
-
-            const grid =
-                document.getElementById(
-                    "policyGrid"
-                );
-
-
-            if (!grid) return;
-
-
-            data.forEach(policy => {
-
-                const item =
-                    document.createElement("div");
-
-
-                item.className =
-                    "accordion-item";
-
-
-                item.innerHTML = `
-                    <div class="accordion-header">
-
-                        <h3>
-                            ${policy.title}
-                        </h3>
-
-                        <span class="icon">
-                            <i class="bi bi-plus"></i>
-                        </span>
-
-                    </div>
-
-                    <div class="accordion-content">
-
-                        <p>
-                            ${policy.description}
-                        </p>
-
-                    </div>
+            // ตรวจสอบข้อมูล
+            if (!Array.isArray(policies) || policies.length === 0) {
+                grid.innerHTML = `
+                    <p class="policy-empty">
+                        ยังไม่มีนโยบายในขณะนี้
+                    </p>
                 `;
+                return;
+            }
 
+            // ล้างข้อมูลเดิม
+            grid.innerHTML = "";
 
-                const header =
-                    item.querySelector(
-                        ".accordion-header"
-                    );
+            // สร้าง Policy Card
+            policies.forEach(policy => {
 
+                const card = document.createElement("a");
 
-                header.addEventListener(
-                    "click",
-                    () => {
+                card.className = "policy-card";
+                card.href = policy.url || "#";
 
-                        item.classList.toggle(
-                            "active"
-                        );
+                // Image
+                const image = document.createElement("img");
 
-                    }
-                );
+                image.src = policy.image || "https://placehold.co/1920x1080";
+                image.alt = policy.title || "";
+                image.loading = "lazy";
 
+                // Content
+                const content = document.createElement("div");
 
-                grid.appendChild(item);
+                content.className = "policy-content";
+
+                // Title
+                const title = document.createElement("h3");
+
+                title.textContent = policy.title || "ไม่มีชื่อ";
+
+                // ประกอบ Card
+                content.appendChild(title);
+
+                card.appendChild(image);
+                card.appendChild(content);
+
+                grid.appendChild(card);
 
             });
 
         }
 
-        catch (err) {
+        catch (error) {
 
-            console.error(
-                "โหลด policy ไม่ได้:",
-                err
-            );
+            console.error("โหลดนโยบายไม่ได้:", error);
+
+            grid.innerHTML = `
+                <p class="policy-error">
+                    ไม่สามารถโหลดนโยบายได้
+                    กรุณาลองใหม่อีกครั้ง
+                </p>
+            `;
 
         }
 
     }
 
-
+    // เรียกใช้งาน
     loadPolicies();
 
 
@@ -1354,5 +1339,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
     );
+
+    // =====================================================
+    // HISTORY DROPDOWN
+    // =====================================================
+
+    const historyDropdowns =
+        document.querySelectorAll(".history-dropdown");
+
+    historyDropdowns.forEach(dropdown => {
+
+        const toggle =
+            dropdown.querySelector(".history-toggle");
+
+        if (!toggle) return;
+
+        toggle.addEventListener("click", () => {
+
+            dropdown.classList.toggle("active");
+
+        });
+
+    });
 
 });
