@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#8fff00">
+
+    <meta property="og:title" content="ส.ส. แบบแบ่งเขต - พรรคสังคมใหม่">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://newsocietyparty.vercel.app/">
+    <meta property="og:image" content="https://newsocietyparty.vercel.app/assets/thumbnail.png">
+    <meta property="og:site_name" content="พรรคสังคมใหม่">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ส.ส. แบบแบ่งเขต - พรรคสังคมใหม่">
+    <meta name="twitter:image" content="https://newsocietyparty.vercel.app/assets/thumbnail.png">
+
+    <title>ส.ส. แบบแบ่งเขต - พรรคสังคมใหม่</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="shortcut icon" href="/assets/favicon.png" type="image/png">
+
+    <script src="/script.js"></script>
+</head>
+
+<body>
+
+    <header id="header"></header>
+
+    <main>
+        <div class="section-header reveal">
+            <h1>ส.ส. แบบแบ่งเขต</h1>
+        </div>
+
+        <div class="profile-grid" id="mp"></div>
+    </main>
+
+    <footer id="footer"></footer>
+
+    <script>
+        async function loadPartyList() {
+            const container = document.getElementById("mp");
+
+            if (!container) return;
+
+            try {
+                const response = await fetch("dataDistrict.json");
+
+                if (!response.ok) {
+                    throw new Error("ไม่สามารถโหลดข้อมูล ส.ส. ได้");
+                }
+
+                const members = await response.json();
+
+                container.innerHTML = "";
+
+                members.forEach((member) => {
+
+                    const card = document.createElement("div");
+                    card.className = "profile-card";
+
+                    card.innerHTML = `
+                        <img src="${member.image}" alt="${member.firstName} ${member.lastName}">
+                        <h3>
+                            ${member.firstName}<br>
+                            <span>${member.lastName}</span>
+                        </h3>
+                    `;
+
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error(error);
+
+                container.innerHTML = `
+                    <p class="load-error">
+                        ไม่สามารถโหลดข้อมูล ส.ส. ได้
+                    </p>
+                `;
+            }
+        }
+
+        loadPartyList();
+    </script>
+
+</body>
+</html>
