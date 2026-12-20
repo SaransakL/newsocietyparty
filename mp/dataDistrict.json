@@ -1,0 +1,15 @@
+
+[
+    {
+        "firstName": "สุจิตตรา",
+        "lastName": "ธรรมรูตูด",
+        "district": "กรุงเทพมหานคร เขต 20",
+        "image": "/assets/member/profile-placehold.png"
+    },
+    {
+        "firstName": "ศิวากร",
+        "lastName": "วนวงกลม",
+        "district": "เชียงใหม่ เขต 3",
+        "image": "/assets/member/profile-placehold.png"
+    }
+]
