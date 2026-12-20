@@ -1362,4 +1362,71 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+
+    // ==========================================
+    // MODAL
+    // ==========================================
+
+    const Modal = document.getElementById("Modal");
+
+    const ModalClose = document.getElementById("ModalClose");
+
+    const ModalBackdrop = document.querySelector(
+        ".modal-backdrop"
+    );
+
+    function openModal() {
+
+        if (!Modal) return;
+
+        Modal.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+    function closeModal() {
+
+        if (!Modal) return;
+
+        Modal.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+    }
+
+    // แสดง Modal เมื่อเข้าหน้าเว็บไซต์
+    if (Modal) {
+
+        setTimeout(() => {
+            openModal();
+        }, 300);
+
+    }
+
+    // ปุ่มปิด
+    if (ModalClose) {
+        ModalClose.addEventListener(
+            "click",
+            closeModal
+        );
+    }
+
+    // คลิกพื้นหลังเพื่อปิด
+    if (ModalBackdrop) {
+        ModalBackdrop.addEventListener(
+            "click",
+            closeModal
+        );
+    }
+
+    // กด ESC เพื่อปิด
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            closeModal();
+        }
+
+    });
+
 });
