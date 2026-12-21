@@ -1,4 +1,6 @@
-window.location.href = "/";
+if (window.location.pathname !== "/") {
+    window.location.href = "/";
+}
 
 document.addEventListener("DOMContentLoaded", () => {
 
