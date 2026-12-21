@@ -1,5 +1,3 @@
-window.location.href = "/maintenance.html";
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
@@ -1387,7 +1385,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    function closeModal() {
+    function closModal() {
 
         if (!Modal) return;
 
