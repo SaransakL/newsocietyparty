@@ -1,3 +1,5 @@
+window.location.href = "/";
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
