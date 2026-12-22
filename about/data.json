@@ -4,11 +4,11 @@
         "firstName": "ชินวัตร",
         "lastName": "ธรรมรูตูด",
         "position": "หัวหน้าพรรค",
-        "image": "/assets/member/profile-placehold.png"
+        "image": "/assets/member/ชินวัตร.png"
     },
     {
-        "firstName": "อมรวิวัฒน์",
-        "lastName": "ณ ลอนดอน",
+        "firstName": "ศมุหภพ",
+        "lastName": "ณ ภพภูมิทุติภพ",
         "position": "รองหัวหน้าพรรค",
         "image": "/assets/member/profile-placehold.png"
     },
@@ -16,7 +16,7 @@
         "firstName": "เสกสรรค์",
         "lastName": "ธรรมรูตูด",
         "position": "เลขาธิการพรรค",
-        "image": "/assets/member/profile-placehold.png"
+        "image": "/assets/member/เสกสรรค์.png"
     },
     {
         "firstName": "สุจิตตรา",
@@ -29,5 +29,11 @@
         "lastName": "วนวงกลม",
         "position": "โฆษกพรรค",
         "image": "/assets/member/profile-placehold.png"
+    },
+    {
+        "firstName": "ชัยชนก",
+        "lastName": "ชิดซ้าย",
+        "position": "เหรัญญิกพรรค",
+        "image": "/assets/member/ชัยชนก.png"
     }
 ]
