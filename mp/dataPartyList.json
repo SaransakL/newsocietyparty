@@ -3,31 +3,26 @@
     {
         "firstName": "ชินวัตร",
         "lastName": "ธรรมรูตูด",
-        "image": "/assets/member/profile-placehold.png"
-    },
-    {
-        "firstName": "อมรวิวัฒน์",
-        "lastName": "ณ ลอนดอน",
-        "image": "/assets/member/profile-placehold.png"
+        "image": "/assets/member/ชินวัตร.png"
     },
     {
         "firstName": "เสกสรรค์",
         "lastName": "ธรรมรูตูด",
-        "image": "/assets/member/profile-placehold.png"
+        "image": "/assets/member/เสกสรรค์.png"
     },
     {
         "firstName": "โสภณ",
         "lastName": "อารัมซัมซัม",
-        "image": "/assets/member/profile-placehold.png"
+        "image": "/assets/member/โสภณ.png"
     },
     {
         "firstName": "ชัยชนก",
         "lastName": "ชิดซ้าย",
-        "image": "/assets/member/profile-placehold.png"
+        "image": "/assets/member/ชัยชนก.png"
     },
     {
         "firstName": "กมลา",
         "lastName": "ธรรมรูตูด",
-        "image": "/assets/member/profile-placehold.png"
+        "image": "/assets/member/กมลา.png"
     }
 ]
