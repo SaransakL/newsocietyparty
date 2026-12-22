@@ -1,59 +1,72 @@
-@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css');
-@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
+/* =====================================================
+   01. IMPORTS
+===================================================== */
+
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap");
+
+
+/* =====================================================
+   02. FONTS
+===================================================== */
 
 @font-face {
-    font-family: 'Helvetica LT Thai';
-    src: url('/assets/typeface/HelveticaLTThai/HelveticaLTThai-Light.woff2') format('woff2');
+    font-family: "Helvetica LT Thai";
+    src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-Light.woff2") format("woff2");
     font-weight: 300;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Helvetica LT Thai';
-    src: url('/assets/typeface/HelveticaLTThai/HelveticaLTThai-Regular.woff2') format('woff2');
+    font-family: "Helvetica LT Thai";
+    src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-Regular.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Helvetica LT Thai';
-    src: url('/assets/typeface/HelveticaLTThai/HelveticaLTThai-Bold.woff2') format('woff2');
+    font-family: "Helvetica LT Thai";
+    src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-Bold.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Helvetica LT Thai';
-    src: url('/assets/typeface/HelveticaLTThai/HelveticaLTThai-LightItalic.woff2') format('woff2');
+    font-family: "Helvetica LT Thai";
+    src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-LightItalic.woff2") format("woff2");
     font-weight: 300;
     font-style: italic;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Helvetica LT Thai';
-    src: url('/assets/typeface/HelveticaLTThai/HelveticaLTThai-Italic.woff2') format('woff2');
+    font-family: "Helvetica LT Thai";
+    src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-Italic.woff2") format("woff2");
     font-weight: 400;
     font-style: italic;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Helvetica LT Thai';
-    src: url('/assets/typeface/HelveticaLTThai/HelveticaLTThai-BoldItalic.woff2') format('woff2');
+    font-family: "Helvetica LT Thai";
+    src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-BoldItalic.woff2") format("woff2");
     font-weight: 700;
     font-style: italic;
     font-display: swap;
 }
 
-/* =========================
-   ROOT
-========================= */
+
+/* =====================================================
+   03. ROOT / DESIGN TOKENS
+===================================================== */
 
 :root {
+
+    /* Brand Colors */
+
     --color-primary: #8fff00;
     --color-primary-dark: #66b800;
     --color-primary-light: #b5ff66;
@@ -65,6 +78,9 @@
     --color-tertiary: #b000ff;
     --color-tertiary-dark: #7a00b3;
     --color-tertiary-light: #d966ff;
+
+
+    /* Neutral Colors */
 
     --color-black: #000000;
     --color-black-soft: #111111;
@@ -80,6 +96,9 @@
     --color-gray-800: #1a1a1a;
     --color-gray-900: #0d0d0d;
 
+
+    /* Background */
+
     --bg-primary: #ffffff;
     --bg-secondary: #f5f5f5;
 
@@ -90,6 +109,9 @@
     --bg-brand-secondary: #00e5ff;
     --bg-brand-tertiary: #b000ff;
 
+
+    /* Text */
+
     --text-primary: #000000;
     --text-secondary: #444444;
     --text-muted: #777777;
@@ -99,16 +121,26 @@
     --text-brand-secondary: #00e5ff;
     --text-brand-tertiary: #b000ff;
 
+
+    /* Border */
+
     --border-light: #e5e5e5;
     --border-dark: #333333;
+
     --border-brand: #8fff00;
     --border-brand-secondary: #00e5ff;
     --border-brand-tertiary: #b000ff;
+
+
+    /* Status */
 
     --color-success: #22c55e;
     --color-warning: #f59e0b;
     --color-danger: #ef4444;
     --color-info: #3bb5f6;
+
+
+    /* Typography */
 
     --font-xs: 0.75rem;
     --font-sm: 0.875rem;
@@ -120,22 +152,41 @@
     --font-4xl: 4rem;
     --font-5xl: 5rem;
 
+
+    /* Shadows */
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.10);
+    --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.12);
+    --shadow-2xl: 0 24px 60px rgba(0, 0, 0, 0.16);
+
+
+    /* Transitions */
+
     --transition-fast: 0.1s ease;
     --transition-normal: 0.2s ease;
     --transition-slow: 0.4s ease;
+
+
+    /* Layout */
+
+    --container-width: 1140px;
+    --container-padding: 20px;
 }
 
 
-/* =========================
-   RESET
-========================= */
+/* =====================================================
+   04. RESET & BASE
+===================================================== */
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Helvetica LT Thai', sans-serif;
-    -webkit-font-smoothing: antialiased;
 }
 
 html {
@@ -145,11 +196,39 @@ html {
 body {
     background: var(--bg-primary);
     color: var(--text-primary);
+    font-family: "Helvetica LT Thai", sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* =========================
-   HEADER
-========================= */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--border-dark);
+    outline-offset: 4px;
+}
+
+
+/* =====================================================
+   05. HEADER & NAVIGATION
+===================================================== */
 
 header {
     display: flex;
@@ -159,46 +238,28 @@ header {
     width: 100%;
     height: 80px;
 
+    padding: 0 max(20px, calc((100% - 1140px) / 2));
+
     background: var(--bg-brand);
-
-    padding: 0 200px;
 }
-
-
-/* =========================
-   LOGO
-========================= */
 
 header .logo {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-
     gap: 10px;
-
     text-decoration: none;
 }
 
 header .logo img {
-    display: block;
-
     width: auto;
     height: 48px;
-
     object-fit: contain;
-
-    transition: var(--transition-normal);
 }
-
-/* =========================
-   NAVIGATION
-========================= */
 
 nav {
     display: flex;
     align-items: stretch;
     justify-content: center;
-
     height: 100%;
     gap: 30px;
 }
@@ -209,66 +270,61 @@ header nav > .dropdown > .dropdown-toggle {
 
     display: flex;
     align-items: center;
+    gap: 5px;
 
     height: 100%;
 
     color: var(--text-primary);
-
     font-size: var(--font-lg);
-    font-weight: 500;
+    font-weight: 400;
 
     text-decoration: none;
-
     cursor: pointer;
 }
-
-/* =========================
-   MENU BUTTON
-========================= */
 
 .menu-btn {
     display: none;
-
     color: var(--color-black);
-
     font-size: var(--font-xl);
-
     cursor: pointer;
 }
 
 
-/* =========================
-   DROPDOWN
-========================= */
+/* =====================================================
+   06. DROPDOWN
+===================================================== */
 
 .dropdown {
     position: relative;
-
     display: flex;
     align-items: stretch;
 }
 
 .dropdown-menu {
     position: absolute;
-
-    top: 90%;
+    top: 100%;
     left: 50%;
 
-    min-width: 200px;
+    min-width: 150px;
+    width: max-content;
+    max-width: 280px;
 
-    padding: 10px 0;
+    padding: 5px 15px;
 
-    background: var(--bg-dark);
-
-    border-radius: 12px;
+    background: var(--bg-primary);
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
 
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 
-    transform: translateX(-50%);
+    transform: translate(-50%, -10px);
 
-    transition: var(--transition-normal);
+    transition:
+        opacity var(--transition-slow),
+        transform var(--transition-slow),
+        visibility var(--transition-slow);
+
     z-index: 3000;
 }
 
@@ -276,119 +332,89 @@ header nav > .dropdown > .dropdown-toggle {
     content: "";
 
     position: absolute;
-
     top: -8px;
     left: 50%;
 
     width: 16px;
     height: 16px;
 
-    background: var(--bg-dark);
+    background: var(--bg-primary);
 
     transform: translateX(-50%) rotate(45deg);
 
     z-index: -1;
 }
 
-.dropdown:hover .dropdown-menu {
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transform: translate(-50%, 0);
 }
-
-
-/* =========================
-   DROPDOWN LINKS
-========================= */
 
 .dropdown-menu a {
     display: flex;
     align-items: center;
 
-    width: 100%;
     min-height: 44px;
+    padding: 5px 0;
 
-    padding: 0 20px;
-
-    color: var(--text-light);
-
+    color: var(--text-primary);
     font-size: var(--font-lg);
-    font-weight: 500;
+    font-weight: 400;
 
     text-decoration: none;
 
-    cursor: pointer;
+    border-bottom: 1px solid var(--border-light);
 
     opacity: 0;
     transform: translateY(-10px);
 
-    transition: var(--transition-normal);
+    transition:
+        opacity var(--transition-normal),
+        transform var(--transition-normal);
 }
 
-.dropdown:hover .dropdown-menu a {
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.dropdown:hover .dropdown-menu a,
+.dropdown:focus-within .dropdown-menu a {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* =========================
-   DROPDOWN ANIMATION
-========================= */
 
-.dropdown:hover .dropdown-menu a:nth-child(1) {
-    transition-delay: 0.1s;
-}
-
-.dropdown:hover .dropdown-menu a:nth-child(2) {
-    transition-delay: 0.2s;
-}
-
-.dropdown:hover .dropdown-menu a:nth-child(3) {
-    transition-delay: 0.3s;
-}
-
-.dropdown:hover .dropdown-menu a:nth-child(4) {
-    transition-delay: 0.4s;
-}
-
-.dropdown:hover .dropdown-menu a:nth-child(5) {
-    transition-delay: 0.5s;
-}
-
-
-/* =========================
-   OFFCANVAS
-========================= */
+/* =====================================================
+   07. OFFCANVAS
+===================================================== */
 
 .offcanvas {
     position: fixed;
-
-    top: 0;
-    right: -100%;
+    inset: 0 0 0 auto;
 
     width: 100%;
     height: 100%;
 
-    background: var(--bg-dark);
+    background: var(--bg-primary);
 
     overflow: hidden;
 
-    transition: right var(--transition-slow);
+    transform: translateX(100%);
+
+    transition: transform var(--transition-slow);
 
     z-index: 2000;
 }
 
 .offcanvas.active {
-    right: 0;
+    transform: translateX(0);
 }
-
-
-/* =========================
-   OFFCANVAS PAGES
-========================= */
 
 .offcanvas-page {
     position: absolute;
-
     inset: 0;
 
     display: flex;
@@ -397,7 +423,7 @@ header nav > .dropdown > .dropdown-toggle {
     width: 100%;
     height: 100%;
 
-    padding-top: 90px;
+    padding: 90px 40px 0;
 
     transition: transform var(--transition-slow);
 }
@@ -418,83 +444,47 @@ header nav > .dropdown > .dropdown-toggle {
     transform: translateX(0);
 }
 
-
-/* =========================
-   OFFCANVAS LINKS
-========================= */
-
 .offcanvas a {
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    padding: 10px 40px;
+    padding: 10px 0;
 
-    color: var(--text-light);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-light);
 
     font-size: var(--font-2xl);
     font-weight: 500;
 
     text-decoration: none;
 
-    cursor: pointer;
-
     opacity: 0;
-    transform: translateX(20px);
+    transform: translateY(-10px);
 
-    transition: var(--transition-normal);
+    transition:
+        opacity var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.offcanvas a:last-child {
+    border-bottom: none;
 }
 
 .offcanvas.active a {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
 }
-
-.offcanvas.active a:nth-child(1) {
-    transition-delay: 0.1s;
-}
-
-.offcanvas.active a:nth-child(2) {
-    transition-delay: 0.2s;
-}
-
-.offcanvas.active a:nth-child(3) {
-    transition-delay: 0.3s;
-}
-
-.offcanvas.active a:nth-child(4) {
-    transition-delay: 0.4s;
-}
-
-.offcanvas.active a:nth-child(5) {
-    transition-delay: 0.5s;
-}
-
-.offcanvas.active a:nth-child(6) {
-    transition-delay: 0.6s;
-}
-
-.offcanvas.active a:nth-child(7) {
-    transition-delay: 0.7s;
-}
-
-
-/* =========================
-   OFFCANVAS BUTTONS
-========================= */
 
 .back-btn,
 .close-btn {
     position: absolute;
-
     top: 30px;
 
-    color: var(--text-light);
-
+    color: var(--text-primary);
     font-size: var(--font-xl);
 
     cursor: pointer;
-
     z-index: 10;
 }
 
@@ -506,14 +496,10 @@ header nav > .dropdown > .dropdown-toggle {
     right: 30px;
 }
 
-.back-btn i,
-.close-btn i {
-    font-size: var(--font-xl);
-}
 
-/* =========================
-   Slider
-========================= */
+/* =====================================================
+   08. SLIDER
+===================================================== */
 
 .slider {
     position: relative;
@@ -522,10 +508,11 @@ header nav > .dropdown > .dropdown-toggle {
 
 .slides {
     display: flex;
-    transition: var(--transition-slow);
+    transition: transform var(--transition-slow);
 }
 
 .slide {
+    flex: 0 0 100%;
     min-width: 100%;
 }
 
@@ -534,18 +521,24 @@ header nav > .dropdown > .dropdown-toggle {
     height: 100%;
     aspect-ratio: 21 / 9;
     object-fit: cover;
+    -webkit-user-drag: none;
 }
 
 .prev,
 .next {
     position: absolute;
     top: 50%;
+
     transform: translateY(-50%);
-    background: none;
-    color: var(--color-white);
-    border: none;
-    font-size: var(--font-2xl);
+
     padding: 10px;
+
+    background: none;
+    border: none;
+
+    color: var(--color-white);
+    font-size: var(--font-2xl);
+
     cursor: pointer;
     z-index: 2;
 }
@@ -562,23 +555,26 @@ header nav > .dropdown > .dropdown-toggle {
     position: absolute;
     bottom: 20px;
     left: 50%;
-    transform: translateX(-50%);
-    
+
     display: flex;
     gap: 8px;
+
+    transform: translateX(-50%);
     z-index: 2;
 }
 
 .dot {
     width: 8px;
     height: 8px;
-    border-radius: 1000px;
-    border: none;
+
     padding: 0;
+
     background: var(--color-white);
+    border: none;
+    border-radius: 1000px;
+
     opacity: 0.6;
-    cursor: pointer;
-    
+
     transition: var(--transition-slow);
 }
 
@@ -587,53 +583,21 @@ header nav > .dropdown > .dropdown-toggle {
     opacity: 1;
 }
 
-/* =========================
-   Footer
-========================= */
 
-footer {
-    border-top: 1px solid var(--border-light);
-    color: var(--text-light);
-    padding: 40px 200px;
-}
-
-.footer-bottom {
-    text-align: center;
-}
-
-.footer-bottom p {
-    margin: 0;
-
-    font-family: 'Bai Jamjuree';
-    color: var(--text-muted);
-}
-
-.footer-bottom i {
-    margin: 0;
-
-    font-size: 14px;
-    font-family: 'Bai Jamjuree';
-    color: var(--color-danger);
-}
-
-.footer-bottom i a {
-    font-family: 'Bai Jamjuree';
-    font-weight: 700;
-    color: var(--color-danger);
-}
-
-/* =========================
-   Section
-========================= */
+/* =====================================================
+   09. MAIN LAYOUT
+===================================================== */
 
 main {
-    margin: 20px 200px 40px;
+    max-width: var(--container-width);
+    margin: 20px auto 40px;
 }
 
 .section-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+
     margin: 40px 0;
 }
 
@@ -645,10 +609,7 @@ main {
 
 .section-header a {
     color: var(--color-black);
-
-    font-weight: 400;
     font-size: var(--font-lg);
-
     text-decoration: none;
 }
 
@@ -656,9 +617,10 @@ main {
     text-decoration: underline;
 }
 
-/* =========================
-   News
-========================= */
+
+/* =====================================================
+   10. NEWS
+===================================================== */
 
 .news-grid {
     display: grid;
@@ -667,117 +629,112 @@ main {
 }
 
 .news-card {
+    display: flex;
+    flex-direction: column;
+
     overflow: hidden;
+
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+
+    box-shadow: var(--shadow-sm);
+
     text-decoration: none;
+
+    transition: box-shadow var(--transition-normal);
+}
+
+.news-card:hover {
+    box-shadow: var(--shadow-md);
 }
 
 .news-card img {
     width: 100%;
-    aspect-ratio: 16/9;
-    border-radius: 12px;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
 }
 
+.news-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    margin: 10px 10px 15px 15px;
+}
+
 .news-content h3 {
+    margin-bottom: 5px;
+
     color: var(--text-primary);
     font-size: var(--font-xl);
-    margin: 10px 0;
     line-height: 1.4;
 }
 
 .news-content p {
+    margin-top: auto;
+
     color: var(--text-secondary);
-    font-weight: 400;
-    margin: 10px 0 0;
+    font-size: var(--font-sm);
 }
 
-.news-content span {
-    color: var(--text-secondary);
-    font-weight: 500;
-    font-size: var(--font-lg);
-    display: flex;
-    align-items: center;
-    justify-content: left;
-    gap: 5px;
-}
 
-.news-content span i {
-    transition: var(--transition-normal);
-}
-
-.news-card:hover .news-content span i {
-    transform: translateX(5px);
-}
-
-.news-card:hover .news-content h3 {
-    text-decoration: underline;
-}
+/* =====================================================
+   11. PAGINATION
+===================================================== */
 
 .pagination {
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 8px;
     margin-top: 50px;
 }
 
-.page-btn {
-    width: 40px;
-    height: 40px;
-
+.page-btn,
+.pagination-dots {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border: 1px solid var(--border);
-    color: var(--black);
+    width: 40px;
+    height: 40px;
+}
+
+.page-btn {
+    padding-bottom: 5px;
+
     background: none;
+    border: none;
+    border-radius: 50%;
 
-    border-radius: 100%;
-
+    color: var(--color-black);
     font-size: var(--font-md);
-    font-weight: 500;
 
     cursor: pointer;
-
-    transition: 0.25s ease;
 }
 
 .page-btn.active {
-    background: var(--color-black);
+    background: var(--bg-dark);
     color: var(--color-white);
-    border-color: var(--color-black);
+    font-weight: 700;
 }
 
 .page-btn:disabled {
-    opacity: 0.3;
+    opacity: 0.4;
     cursor: not-allowed;
 }
 
-.page-btn:disabled:hover {
-    background: transparent;
-    color: var(--black);
-    border-color: var(--border);
-}
-
 .pagination-dots {
-    width: 40px;
-    height: 40px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: var(--color-gray);
-
+    color: var(--color-black);
     font-size: 14px;
     user-select: none;
 }
 
 
-/* =========================
-   Policy
-========================= */
+/* =====================================================
+   12. POLICY
+===================================================== */
 
 .policy-grid {
     display: grid;
@@ -786,32 +743,74 @@ main {
 }
 
 .policy-card {
+    position: relative;
+    display: block;
+
     overflow: hidden;
+
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+
+    box-shadow: var(--shadow-sm);
+
     text-decoration: none;
     text-align: center;
+
+    transition: box-shadow var(--transition-normal);
 }
 
 .policy-card img {
     width: 100%;
-    aspect-ratio: 16/9;
-    border-radius: 12px;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
+
+    transition: transform var(--transition-slow);
+}
+
+.policy-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.4);
+
+    transition: background var(--transition-normal);
+}
+
+.policy-content {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    z-index: 1;
 }
 
 .policy-content h3 {
-    color: var(--text-primary);
+    margin: 0;
+
+    color: var(--color-white);
     font-size: var(--font-xl);
-    margin: 10px 0;
+    font-weight: 700;
     line-height: 1.4;
 }
 
-.policy-card:hover .policy-content h3 {
-    text-decoration: underline;
+.policy-card:hover {
+    box-shadow: var(--shadow-md);
 }
 
-/* =========================
-   POLICY DETAIL
-========================= */
+.policy-card:hover img {
+    transform: scale(1.1);
+}
+
+.policy-card:hover::after {
+    background: rgba(0, 0, 0, 0.6);
+}
 
 .policy-banner {
     display: block;
@@ -820,18 +819,19 @@ main {
     object-fit: cover;
 }
 
-/* Introduction */
+
+/* =====================================================
+   13. POLICY DETAIL
+===================================================== */
 
 .policy-page > p {
     margin-bottom: 60px;
 
     color: var(--text-secondary);
+    font-family: "Bai Jamjuree", sans-serif;
     font-size: var(--font-lg);
-    font-family: 'Bai Jamjuree';
     line-height: 1.6;
 }
-
-/* Policy Heading */
 
 .policy-page > h2 {
     margin-bottom: 30px;
@@ -841,11 +841,10 @@ main {
     line-height: 1.4;
 }
 
-/* Policy List */
-
 .policy-page > ol {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
     gap: 0 60px;
 
     list-style: none;
@@ -899,19 +898,19 @@ main {
     margin: 0;
 
     color: var(--text-secondary);
+    font-family: "Bai Jamjuree", sans-serif;
     font-size: var(--font-md);
-    font-family: 'Bai Jamjuree';
     line-height: 1.6;
 }
 
 
-/* =========================
-   Profile Card
-========================= */
+/* =====================================================
+   14. PROFILE
+===================================================== */
 
 .profile-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 40px;
 }
 
@@ -923,20 +922,22 @@ main {
 .profile-card img {
     width: 100%;
     aspect-ratio: 1 / 1;
-
-    border-radius: 12px;
-
-    background: var(--bg-secondary);
-
     object-fit: cover;
+
+    background: linear-gradient(
+        var(--color-primary),
+        var(--color-primary-light)
+    );
+
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
 }
 
 .profile-card h3 {
+    margin: 10px 0;
+
     color: var(--text-primary);
-
     font-size: var(--font-2xl);
-
-    margin: 5px 0 10px;
     line-height: 1;
 }
 
@@ -945,24 +946,22 @@ main {
 }
 
 .profile-card p {
-    font-size: var(--font-md);
-    font-weight: 400;
-    color: var(--text-secondary);
-
     display: block;
     margin: 15px 0 0;
+
+    color: var(--text-secondary);
+    font-size: var(--font-md);
+    line-height: 1.4;
 }
 
 
-
-/* ================================
-   MODAL
-================================ */
+/* =====================================================
+   15. MODAL
+===================================================== */
 
 .modal {
     position: fixed;
     inset: 0;
-    z-index: 9999;
 
     display: flex;
     align-items: center;
@@ -974,14 +973,14 @@ main {
     visibility: hidden;
 
     transition: var(--transition-normal);
+
+    z-index: 9999;
 }
 
 .modal.active {
     opacity: 1;
     visibility: visible;
 }
-
-/* Backdrop */
 
 .modal-backdrop {
     position: absolute;
@@ -990,321 +989,72 @@ main {
     background: rgba(0, 0, 0, 0.8);
 }
 
-/* Content */
-
 .modal-content {
     position: relative;
-    z-index: 1;
-
     width: 100%;
     max-width: 1080px;
 
     transform: translateY(80px) scale(0.8);
+
     transition: var(--transition-slow);
+
+    z-index: 1;
 }
 
 .modal.active .modal-content {
     transform: translateY(0) scale(1);
 }
 
-/* Image */
-
 .modal-image {
     display: block;
-
     width: 100%;
     height: auto;
-
     border-radius: 12px;
 }
-
-/* Close Button */
 
 .modal-close {
     position: absolute;
     top: 12px;
     right: 18px;
-    z-index: 2;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
+    background: none;
     border: none;
     border-radius: 50%;
 
-    background: none;
     color: var(--color-white);
-
     font-size: 18px;
+
     cursor: pointer;
-}
-
-/* Mobile */
-
-@media (max-width: 576px) {
-
-    .-modal {
-        padding: 16px;
-    }
-
-    .modal-content {
-        max-width: 100%;
-    }
-
+    z-index: 2;
 }
 
 
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 1100px) {
-
-    .policy-banner {
-        height: 260px;
-    }
-
-    main {
-        margin: 20px 20px 60px;
-        padding: 0;
-    }
-
-    .section-header {
-        margin: 35px 0 25px;
-    }
-
-    .section-header h1 {
-        font-size: var(--font-3xl);
-    }
-
-    main > p {
-        font-size: var(--font-md);
-        margin-bottom: 45px;
-    }
-
-    main > ol {
-        gap: 0 30px;
-    }
-
-    main > ol > li {
-        padding-left: 55px;
-    }
-
-    main > ol > li strong {
-        font-size: var(--font-lg);
-    }
-
-}
-
-@media (max-width: 650px) {
-
-    .policy-banner {
-        height: 180px;
-    }
-
-    main {
-        margin: 15px 20px 50px;
-    }
-
-    .section-header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-        margin: 30px 0 25px;
-    }
-
-    .section-header h1 {
-        font-size: var(--font-2xl);
-    }
-
-    .section-header a {
-        font-size: var(--font-sm);
-    }
-
-    main > p {
-        font-size: var(--font-md);
-        line-height: 1.9;
-        margin-bottom: 40px;
-    }
-
-    main > h2 {
-        font-size: var(--font-xl);
-        margin-bottom: 20px;
-    }
-
-    main > ol {
-        grid-template-columns: 1fr;
-    }
-
-    main > ol > li {
-        min-height: auto;
-        padding: 22px 0 25px 55px;
-    }
-
-    main > ol > li::before {
-        top: 22px;
-        width: 38px;
-        height: 38px;
-        font-size: var(--font-xs);
-    }
-
-    main > ol > li strong {
-        font-size: var(--font-lg);
-    }
-
-    main > ol > li p {
-        font-size: var(--font-sm);
-    }
-
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 1100px) {
-
-    header {
-        padding: 0 20px;
-    }
-
-    header nav {
-        display: none;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-    
-    .slide img {
-        aspect-ratio: 16 / 9;
-    }
-
-    .prev, .next {
-        font-size: var(--font-md);
-        padding: 10px;
-        cursor: pointer;
-    }
-
-    .dots {
-        bottom: 10px;
-    }
-
-    .dot {
-        width: 5px;
-        height: 5px;
-    }
-
-    main {
-        margin: 20px 20px 40px;
-    }
-
-    .section-header h1 {
-        font-size: var(--font-3xl);
-    }
-
-    .section-header a {
-        color: var(--color-gray-600);
-
-        font-weight: 500;
-        font-size: var(--font-md);
-
-        text-decoration: none;
-    }
-
-    .news-content h3 {
-        font-size: var(--font-2xl);
-    }
-
-    .policy-content h3 {
-        font-size: var(--font-2xl);
-    }
-
-    .profile-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-        gap: 20px;
-    }
-
-    .profile-card h3 {
-        font-size: var(--font-2xl);
-    }
-
-    .profile-card h3 span {
-        font-size: var(--font-xl);
-    }
-
-    .profile-card p {
-        font-size: var(--font-lg);
-    }
-
-    footer {
-        padding: 20px;
-    }
-}
-
-
-/* ==========================================
-   HISTORY PAGE
-========================================== */
+/* =====================================================
+   16. HISTORY PAGE
+===================================================== */
 
 .history {
     --history-accent: var(--color-primary);
     --history-bg: var(--bg-secondary);
     --history-border: var(--border-light);
 
-    width: auto;
-    margin: 20px 200px 60px;
+    max-width: var(--container-width);
+    margin: 20px auto 60px;
+
     overflow: hidden;
 }
 
-/* ==========================================
-   HERO
-========================================== */
-
-.history-hero {
-    padding: 45px 0 55px;
-    border-bottom: 1px solid var(--border-light);
-}
-
-.history-section-heading > span,
-.history-quote-content > span {
-    display: inline-block;
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.history-hero h1 {
-    margin: 20px 0 12px;
-    font-size: var(--font-4xl);
-    font-weight: 900;
-    line-height: 1.2;
-}
-
-.history-hero p {
-    max-width: 650px;
-    color: var(--text-secondary);
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: var(--font-lg);
-    line-height: 1.9;
-}
-
-
-/* ==========================================
-   CONTENT
-========================================== */
-
 .history-content {
-    padding: 65px 0;
+    padding-bottom: 40px;
 }
 
 .history-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr);
     gap: 60px;
     align-items: start;
 }
@@ -1319,6 +1069,7 @@ main {
 
 .history-article h2 {
     margin: 12px 0 30px;
+
     font-size: var(--font-2xl);
     font-weight: 800;
     line-height: 1.4;
@@ -1326,8 +1077,9 @@ main {
 
 .history-article p {
     margin-bottom: 22px;
+
     color: var(--text-secondary);
-    font-family: 'Bai Jamjuree', sans-serif;
+    font-family: "Bai Jamjuree", sans-serif;
     font-size: var(--font-lg);
     line-height: 2;
     text-align: justify;
@@ -1336,11 +1088,6 @@ main {
 .history-article p:last-child {
     margin-bottom: 0;
 }
-
-
-/* ==========================================
-   PARTY INFORMATION
-========================================== */
 
 .history-info-card {
     position: sticky;
@@ -1365,6 +1112,7 @@ main {
 
 .history-info-heading h3 {
     margin-top: 5px;
+
     font-size: var(--font-xl);
     font-weight: 800;
 }
@@ -1380,8 +1128,8 @@ main {
 }
 
 .history-info-item:last-child {
-    border-bottom: none;
     padding-bottom: 0;
+    border-bottom: none;
 }
 
 .history-info-item span {
@@ -1395,11 +1143,6 @@ main {
     font-weight: 700;
     line-height: 1.7;
 }
-
-
-/* ==========================================
-   MILESTONE
-========================================== */
 
 .history-milestone {
     padding: 65px 40px;
@@ -1417,28 +1160,28 @@ main {
 
 .history-section-heading h2 {
     margin: 12px 0;
+
     font-size: var(--font-2xl);
     font-weight: 900;
 }
 
 .history-section-heading p {
     color: var(--text-muted);
+    font-family: "Bai Jamjuree", sans-serif;
     font-size: var(--font-md);
-    font-family: 'Bai Jamjuree', sans-serif;
     line-height: 1.8;
 }
 
-
-/* Timeline */
-
 .history-timeline {
     position: relative;
+
     max-width: 760px;
     margin: 0 auto;
 }
 
 .history-timeline::before {
     content: "";
+
     position: absolute;
     top: 8px;
     bottom: 20px;
@@ -1464,7 +1207,6 @@ main {
 
 .history-timeline-marker {
     position: relative;
-    z-index: 1;
 
     flex: 0 0 16px;
 
@@ -1476,8 +1218,9 @@ main {
     background: var(--color-primary);
     border: 3px solid var(--bg-secondary);
     outline: 1px solid var(--color-gray-300);
-
     border-radius: 50%;
+
+    z-index: 1;
 }
 
 .history-timeline-content {
@@ -1486,31 +1229,28 @@ main {
 
 .history-timeline-content span {
     color: var(--text-muted);
-    font-family: 'Bai Jamjuree', sans-serif;
+    font-family: "Bai Jamjuree", sans-serif;
     font-size: var(--font-sm);
     font-weight: 700;
 }
 
 .history-timeline-content h3 {
     margin: 7px 0;
+
     font-size: var(--font-xl);
     font-weight: 800;
 }
 
 .history-timeline-content p {
     color: var(--text-secondary);
-    font-family: 'Bai Jamjuree', sans-serif;
+    font-family: "Bai Jamjuree", sans-serif;
     font-size: var(--font-md);
     line-height: 1.9;
 }
 
-
-/* ==========================================
-   QUOTE
-========================================== */
-
 .history-quote {
     padding: 75px 40px;
+
     background: var(--color-black);
     color: var(--color-white);
 }
@@ -1527,6 +1267,7 @@ main {
 
 .history-quote-content h2 {
     margin: 25px 0;
+
     font-size: var(--font-2xl);
     font-weight: 800;
     line-height: 1.8;
@@ -1540,28 +1281,339 @@ main {
 .history-quote-content p span {
     display: block;
     margin-top: 5px;
+
     color: var(--color-gray-400);
     font-size: var(--font-sm);
     font-weight: 400;
 }
 
 
-/* ==========================================
-   RESPONSIVE
-========================================== */
+/* =====================================================
+   17. IDEOLOGY PAGE
+===================================================== */
+
+.ideology {
+    max-width: var(--container-width);
+    margin: 20px auto 60px;
+
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+.ideology-container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.ideology-intro {
+    padding-bottom: 40px;
+}
+
+.ideology-intro-content {
+    max-width: 850px;
+}
+
+.ideology-label {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    color: var(--color-gray-500);
+    font-family: "Bai Jamjuree", sans-serif;
+    font-size: var(--font-xs);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ideology-intro h2,
+.ideology-future h2 {
+    margin: 10px 0 25px;
+
+    font-size: var(--font-2xl);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.ideology-intro p,
+.ideology-future p {
+    margin-bottom: 22px;
+
+    color: var(--text-secondary);
+    font-family: "Bai Jamjuree", sans-serif;
+    font-size: var(--font-lg);
+    line-height: 2;
+    text-align: justify;
+}
+
+.ideology-intro p:last-child,
+.ideology-future p:last-child {
+    margin-bottom: 0;
+}
+
+.ideology-section-heading {
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.ideology-section-heading > span {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    color: var(--color-gray-500);
+    font-family: "Bai Jamjuree", sans-serif;
+    font-size: var(--font-xs);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ideology-section-heading h2 {
+    margin-bottom: 12px;
+
+    font-size: var(--font-2xl);
+    font-weight: 900;
+    line-height: 1.4;
+}
+
+.ideology-section-heading p {
+    color: var(--text-muted);
+    font-family: "Bai Jamjuree", sans-serif;
+    font-size: var(--font-md);
+    line-height: 1.8;
+}
+
+.ideology-principles {
+    padding: 65px 40px;
+    background: var(--bg-secondary);
+}
+
+.ideology-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 50px;
+}
+
+.ideology-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 25px 0 30px;
+
+    border-top: 1px solid var(--border-light);
+}
+
+.ideology-number {
+    display: flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--color-primary);
+    border-radius: 50%;
+
+    color: var(--color-black);
+    font-size: var(--font-sm);
+    font-weight: 700;
+}
+
+.ideology-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ideology-card-content h3 {
+    margin-bottom: 12px;
+
+    color: var(--text-primary);
+    font-size: var(--font-lg);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.ideology-card-content p {
+    color: var(--text-secondary);
+    font-family: "Bai Jamjuree", sans-serif;
+    font-size: var(--font-md);
+    line-height: 1.9;
+}
+
+.ideology-future {
+    padding: 65px 0;
+}
+
+.ideology-future-content {
+    max-width: 850px;
+}
+
+.ideology-quote {
+    padding: 75px 40px;
+
+    background: var(--color-black);
+    color: var(--color-white);
+}
+
+.ideology-quote-content {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ideology-quote-content > span {
+    display: inline-block;
+    margin-bottom: 25px;
+
+    color: var(--color-primary);
+    font-family: "Bai Jamjuree", sans-serif;
+    font-size: var(--font-xs);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ideology-quote-content h2 {
+    font-size: var(--font-2xl);
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   18. FOOTER
+===================================================== */
+
+footer {
+    padding: 40px 20px;
+
+    border-top: 1px solid var(--border-light);
+
+    color: var(--text-light);
+}
+
+.footer-bottom {
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: var(--text-muted);
+    font-family: "Bai Jamjuree", sans-serif;
+}
+
+.footer-bottom i {
+    margin: 0;
+
+    color: var(--color-danger);
+    font-size: 14px;
+    font-family: "Bai Jamjuree", sans-serif;
+}
+
+.footer-bottom i a {
+    color: var(--color-danger);
+    font-family: "Bai Jamjuree", sans-serif;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   19. RESPONSIVE
+===================================================== */
+
+/* Tablet */
 
 @media (max-width: 1100px) {
 
-    .history {
-        margin: 20px;
+    header {
+        padding: 0 20px;
     }
 
-    .history-grid {
-        grid-template-columns: minmax(0, 1fr) 280px;
-        gap: 35px;
+    header nav {
+        display: none;
     }
 
+    .menu-btn {
+        display: block;
+    }
+
+    .slide img {
+        aspect-ratio: 16 / 9;
+    }
+
+    .prev,
+    .next {
+        font-size: var(--font-md);
+    }
+
+    .dots {
+        bottom: 10px;
+        gap: 5px;
+    }
+
+    .dot {
+        width: 5px;
+        height: 5px;
+    }
+
+    .dot.active {
+        width: 20px;
+    }
+
+    main {
+        padding: 0 20px;
+    }
+
+    .section-header h1 {
+        font-size: var(--font-3xl);
+    }
+
+    .policy-banner {
+        height: 260px;
+    }
+
+    .policy-page {
+        margin: 20px 20px 60px;
+        padding: 0;
+    }
+
+    .policy-page > p {
+        margin-bottom: 45px;
+        font-size: var(--font-md);
+    }
+
+    .policy-page > ol {
+        gap: 0 30px;
+    }
+
+    .policy-page > ol > li {
+        padding-left: 55px;
+    }
+
+    .policy-page > ol > li strong {
+        font-size: var(--font-lg);
+    }
+
+    .policy-content h3 {
+        font-size: var(--font-2xl);
+    }
+
+    .profile-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+    }
+
+    .ideology {
+        margin: 20px auto 60px;
+    }
+
+    footer {
+        padding: 20px;
+    }
 }
+
+
+/* Small Tablet */
 
 @media (max-width: 850px) {
 
@@ -1574,33 +1626,82 @@ main {
         position: static;
     }
 
+    .ideology-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
 }
+
+
+/* Mobile */
 
 @media (max-width: 650px) {
 
-    .history {
+    .policy-banner {
+        height: 180px;
+    }
+
+    .policy-page {
         margin: 15px 20px 50px;
     }
 
-    .history-hero {
-        padding: 30px 0 40px;
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+
+        margin: 30px 0 25px;
     }
 
-    .history-hero h1 {
+    .section-header h1 {
         font-size: var(--font-2xl);
     }
 
-    .history-hero p {
-        font-size: var(--font-md);
+    .section-header a {
+        font-size: var(--font-sm);
     }
 
-    .history-content {
-        padding: 40px 0;
+    .policy-page > p {
+        margin-bottom: 40px;
+
+        font-size: var(--font-md);
+        line-height: 1.9;
+    }
+
+    .policy-page > h2 {
+        margin-bottom: 20px;
+        font-size: var(--font-xl);
+    }
+
+    .policy-page > ol {
+        grid-template-columns: 1fr;
+    }
+
+    .policy-page > ol > li {
+        min-height: auto;
+        padding: 22px 0 25px 55px;
+    }
+
+    .policy-page > ol > li::before {
+        top: 22px;
+
+        width: 38px;
+        height: 38px;
+
+        font-size: var(--font-xs);
+    }
+
+    .policy-page > ol > li strong {
+        font-size: var(--font-lg);
+    }
+
+    .policy-page > ol > li p {
+        font-size: var(--font-sm);
     }
 
     .history-article h2 {
-        font-size: var(--font-xl);
         margin-bottom: 20px;
+        font-size: var(--font-xl);
     }
 
     .history-article p {
@@ -1646,293 +1747,14 @@ main {
         font-size: var(--font-xl);
     }
 
-}
-
-
-/* ==========================================
-   IDEOLOGY PAGE
-========================================== */
-
-.ideology {
-    margin: 20px 200px 60px;
-    color: var(--text-primary);
-    overflow: hidden;
-}
-
-/* ==========================================
-   CONTAINER
-========================================== */
-
-.ideology-container {
-    width: 100%;
-    max-width: 1140px;
-    margin: 0 auto;
-}
-
-/* ==========================================
-   HERO
-========================================== */
-
-.ideology-hero {
-    padding: 45px 0 55px;
-    border-bottom: 1px solid var(--border-light);
-}
-
-.ideology-eyebrow {
-    display: inline-block;
-    color: var(--color-gray-500);
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: var(--font-xs);
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.ideology-hero h1 {
-    margin: 20px 0 12px;
-    font-size: var(--font-4xl);
-    font-weight: 900;
-    line-height: 1.2;
-}
-
-.ideology-hero p {
-    max-width: 650px;
-    color: var(--text-secondary);
-    font-size: var(--font-xl);
-    font-weight: 500;
-    line-height: 1.8;
-}
-
-/* ==========================================
-   INTRODUCTION
-========================================== */
-
-.ideology-intro {
-    padding: 65px 0;
-}
-
-.ideology-intro-content {
-    max-width: 850px;
-}
-
-.ideology-label {
-    display: inline-block;
-    margin-bottom: 12px;
-    color: var(--color-gray-500);
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: var(--font-xs);
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.ideology-intro h2,
-.ideology-future h2 {
-    margin: 10px 0 25px;
-    font-size: var(--font-2xl);
-    font-weight: 800;
-    line-height: 1.4;
-}
-
-.ideology-intro p,
-.ideology-future p {
-    margin-bottom: 22px;
-    color: var(--text-secondary);
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: var(--font-lg);
-    line-height: 2;
-    text-align: justify;
-}
-
-.ideology-intro p:last-child,
-.ideology-future p:last-child {
-    margin-bottom: 0;
-}
-
-/* ==========================================
-   SECTION HEADING
-========================================== */
-
-.ideology-section-heading {
-    margin-bottom: 45px;
-    text-align: center;
-}
-
-.ideology-section-heading > span {
-    display: inline-block;
-    margin-bottom: 12px;
-    color: var(--color-gray-500);
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: var(--font-xs);
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.ideology-section-heading h2 {
-    margin-bottom: 12px;
-    font-size: var(--font-2xl);
-    font-weight: 900;
-    line-height: 1.4;
-}
-
-.ideology-section-heading p {
-    color: var(--text-muted);
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: var(--font-md);
-    line-height: 1.8;
-}
-
-/* ==========================================
-   PRINCIPLES
-========================================== */
-
-.ideology-principles {
-    padding: 65px 40px;
-    background: var(--bg-secondary);
-}
-
-.ideology-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 50px;
-}
-
-.ideology-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 25px 0 30px;
-    border-top: 1px solid var(--border-light);
-}
-
-.ideology-number {
-    display: flex;
-    flex: 0 0 44px;
-    align-items: center;
-    justify-content: center;
-
-    width: 44px;
-    height: 44px;
-
-    background: var(--color-primary);
-    border-radius: 50%;
-
-    color: var(--color-black);
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: var(--font-sm);
-    font-weight: 700;
-}
-
-.ideology-card-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.ideology-card-content h3 {
-    margin-bottom: 12px;
-    color: var(--text-primary);
-    font-size: var(--font-lg);
-    font-weight: 700;
-    line-height: 1.5;
-}
-
-.ideology-card-content p {
-    color: var(--text-secondary);
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: var(--font-md);
-    line-height: 1.9;
-}
-
-/* ==========================================
-   FUTURE
-========================================== */
-
-.ideology-future {
-    padding: 65px 0;
-}
-
-.ideology-future-content {
-    max-width: 850px;
-}
-
-/* ==========================================
-   QUOTE
-========================================== */
-
-.ideology-quote {
-    padding: 75px 40px;
-    background: var(--color-black);
-    color: var(--color-white);
-}
-
-.ideology-quote-content {
-    max-width: 850px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.ideology-quote-content > span {
-    display: inline-block;
-    margin-bottom: 25px;
-    color: var(--color-primary);
-    font-family: 'Bai Jamjuree', sans-serif;
-    font-size: var(--font-xs);
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.ideology-quote-content h2 {
-    font-size: var(--font-2xl);
-    font-weight: 800;
-    line-height: 1.8;
-}
-
-/* ==========================================
-   RESPONSIVE
-========================================== */
-
-@media (max-width: 1100px) {
-
     .ideology {
-        margin: 20px;
-    }
-
-}
-
-@media (max-width: 850px) {
-
-    .ideology-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-}
-
-@media (max-width: 650px) {
-
-    .ideology {
-        margin: 15px 20px 50px;
-    }
-
-    .ideology-hero {
-        padding: 30px 0 40px;
-    }
-
-    .ideology-hero h1 {
-        font-size: var(--font-2xl);
-    }
-
-    .ideology-hero p {
-        font-size: var(--font-md);
-    }
-
-    .ideology-intro,
-    .ideology-future {
-        padding: 40px 0;
+        margin: 15px auto 50px;
     }
 
     .ideology-intro h2,
     .ideology-future h2 {
-        font-size: var(--font-xl);
         margin-bottom: 20px;
+        font-size: var(--font-xl);
     }
 
     .ideology-intro p,
@@ -1961,8 +1783,10 @@ main {
 
     .ideology-number {
         flex-basis: 38px;
+
         width: 38px;
         height: 38px;
+
         font-size: var(--font-xs);
     }
 
@@ -1981,6 +1805,46 @@ main {
     .ideology-quote-content h2 {
         font-size: var(--font-xl);
         line-height: 1.7;
+    }
+
+    .news-grid,
+    .policy-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .modal {
+        padding: 16px;
+    }
+
+    .modal-content {
+        max-width: 100%;
+    }
+
+    .offcanvas-page {
+        padding: 90px 25px 0;
+    }
+}
+
+
+/* =====================================================
+   20. ACCESSIBILITY & MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 
 }

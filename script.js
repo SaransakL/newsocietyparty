@@ -1,7 +1,3 @@
-if (window.location.pathname !== "/") {
-    window.location.href = "/";
-}
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
@@ -17,7 +13,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let index = 0;
 
-    // สร้าง Dots
+    // =====================================================
+    // DOTS
+    // =====================================================
+
     if (dotsContainer && slide.length > 0) {
 
         slide.forEach((_, i) => {
@@ -40,6 +39,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const dots = document.querySelectorAll(".dot");
 
+    // =====================================================
+    // UPDATE SLIDE
+    // =====================================================
 
     function updateSlide() {
 
@@ -54,8 +56,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+    // =====================================================
+    // NEXT / PREVIOUS
+    // =====================================================
 
-    // Next
     if (nextBtn && slide.length > 0) {
 
         nextBtn.addEventListener("click", () => {
@@ -68,8 +72,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
-    // Previous
     if (prevBtn && slide.length > 0) {
 
         prevBtn.addEventListener("click", () => {
@@ -84,6 +86,52 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+    // =====================================================
+    // TOUCH SWIPE
+    // =====================================================
+
+    if (slides && slide.length > 1) {
+
+        let startX = 0;
+        let currentX = 0;
+
+        const threshold = 50;
+
+        slides.addEventListener("touchstart", (e) => {
+
+            startX = e.touches[0].clientX;
+            currentX = startX;
+
+        }, { passive: true });
+
+        slides.addEventListener("touchmove", (e) => {
+
+            currentX = e.touches[0].clientX;
+
+        }, { passive: true });
+
+        slides.addEventListener("touchend", () => {
+
+            const diff = currentX - startX;
+
+            if (Math.abs(diff) > threshold) {
+
+                if (diff < 0) {
+                    index = (index + 1) % slide.length;
+                } else {
+                    index = (index - 1 + slide.length) % slide.length;
+                }
+
+                updateSlide();
+
+            }
+
+            startX = 0;
+            currentX = 0;
+
+        });
+
+    }
 
     updateSlide();
 
@@ -205,32 +253,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <div class="news-content">
 
-                    <div class="news-meta">
-
-                        ${
-                            item.tag
-                                ? `
-                                    <span class="news-tag">
-                                        ${item.tag}
-                                    </span>
-                                  `
-                                : ""
-                        }
-
-                        <p>${item.date || ""}</p>
-
-                    </div>
-
-
                     <h3>
                         ${item.title || ""}
                     </h3>
 
-
-                    <span>
-                        อ่านต่อ
-                        <i class="bi bi-arrow-right"></i>
-                    </span>
+                    <p>${item.date || ""}</p>
 
                 </div>
 
@@ -1389,7 +1416,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    function closModal() {
+    function closeModal() {
 
         if (!Modal) return;
 
