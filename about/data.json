@@ -7,6 +7,12 @@
         "image": "/assets/member/ชินวัตร.png"
     },
     {
+        "firstName": "ชัยชนก",
+        "lastName": "ชิดซ้าย",
+        "position": "รองหัวหน้าพรรค",
+        "image": "/assets/member/ชัยชนก.png"
+    },
+    {
         "firstName": "ศมุหภพ",
         "lastName": "ณ ภพภูมิทุติภพ",
         "position": "รองหัวหน้าพรรค",
@@ -29,11 +35,5 @@
         "lastName": "วนวงกลม",
         "position": "โฆษกพรรค",
         "image": "/assets/member/profile-placehold.png"
-    },
-    {
-        "firstName": "ชัยชนก",
-        "lastName": "ชิดซ้าย",
-        "position": "เหรัญญิกพรรค",
-        "image": "/assets/member/ชัยชนก.png"
     }
 ]
