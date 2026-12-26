@@ -16,7 +16,7 @@
         "firstName": "ศมุหภพ",
         "lastName": "ณ ภพภูมิทุติภพ",
         "position": "รองหัวหน้าพรรค",
-        "image": "/assets/member/profile-placehold.png"
+        "image": "/assets/member/ศมุหภพ.png"
     },
     {
         "firstName": "เสกสรรค์",
@@ -28,12 +28,12 @@
         "firstName": "สุจิตตรา",
         "lastName": "ธรรมรูตูด",
         "position": "รองเลขาธิการพรรค",
-        "image": "/assets/member/profile-placehold.png"
+        "image": "/assets/member/สุจิตตรา.png"
     },
     {
         "firstName": "ศิวากร",
         "lastName": "วนวงกลม",
         "position": "โฆษกพรรค",
-        "image": "/assets/member/profile-placehold.png"
+        "image": "/assets/member/ศิวากร.png"
     }
 ]
