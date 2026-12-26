@@ -236,7 +236,7 @@ header {
     justify-content: space-between;
 
     width: 100%;
-    height: 80px;
+    height: 90px;
 
     padding: 0 max(20px, calc((100% - 1140px) / 2));
 
@@ -270,7 +270,6 @@ header nav > .dropdown > .dropdown-toggle {
 
     display: flex;
     align-items: center;
-    gap: 5px;
 
     height: 100%;
 
@@ -305,10 +304,8 @@ header nav > .dropdown > .dropdown-toggle {
     top: 100%;
     left: 50%;
 
-    min-width: 150px;
     width: max-content;
-    max-width: 280px;
-
+    
     padding: 5px 15px;
 
     background: var(--bg-primary);
@@ -461,7 +458,7 @@ header nav > .dropdown > .dropdown-toggle {
     text-decoration: none;
 
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateX(-10px);
 
     transition:
         opacity var(--transition-normal),
@@ -930,7 +927,9 @@ main {
         var(--color-primary-light)
     );
 
+    border: 1px solid var(--border-light);
     border-radius: 8px;
+
     box-shadow: var(--shadow-md);
 }
 
@@ -1648,19 +1647,11 @@ footer {
     }
 
     .section-header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-
         margin: 30px 0 25px;
     }
 
     .section-header h1 {
         font-size: var(--font-2xl);
-    }
-
-    .section-header a {
-        font-size: var(--font-sm);
     }
 
     .policy-page > p {
@@ -1828,9 +1819,6 @@ footer {
         max-width: 100%;
     }
 
-    .offcanvas-page {
-        padding: 90px 25px 0;
-    }
 }
 
 
