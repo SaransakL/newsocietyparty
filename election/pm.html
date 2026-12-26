@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ผู้สมัคร ส.ส. แคนดิเดตนายกรัฐมนตรี - พรรคสังคมใหม่</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+    <nav class="menu">
+        <a href="/election/">รายเขต</a>
+        <a href="partylist.html">บัญชีรายชื่อ</a>
+        <a href="pm.html" aria-current="page">แคนดิเดตนายก</a>
+        <a href="/policy/">นโยบาย <i class="bi bi-box-arrow-up-right"></i></a>
+    </nav>
+
+    <main>
+        <header>
+            <h1>แคนดิเดต <b>นายกรัฐมนตรี</b></h1>
+        </header>
+
+        <div id="load" hidden>
+            โหลด pm.json อัตโนมัติไม่ได้ เลือกไฟล์เอง:<br>
+            <input type="file" id="file" accept=".json,application/json">
+        </div>
+
+        <div id="pm"></div>
+    </main>
+
+    <dialog id="modal"></dialog>
+
+    <script src="common.js"></script>
+    <script src="pm.js"></script>
+</body>
+</html>
