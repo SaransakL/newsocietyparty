@@ -258,7 +258,7 @@ dialog.closing::backdrop { animation: fade .22s reverse forwards; }
 }
 .vote b, .vote i { padding: 0 14px; font-style: normal; }
 .vote i { display: grid; place-items: center; }
-.vote b { border-right: 3px solid var(--color-black); background: var(--color-primary); }
+.vote b { border-right: 3px solid var(--color-black); background: var(--color-); }
 .nick {
     position: absolute;
     bottom: 32%;

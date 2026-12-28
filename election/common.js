@@ -38,7 +38,7 @@ function candidateCard(label, person, number) {
         card.append(image);
     }
     if (number != null) {
-        card.append(el('div', 'vote', 'เลือกเบอร์',
+        card.append(el('div', 'vote', 'เบอร์',
             el('span', '', el('b', '', String(number)), el('i', 'bi bi-x-lg'))));
     }
     if (person?.nickname) card.append(el('div', 'nick', person.nickname));
