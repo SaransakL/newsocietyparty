@@ -86,53 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // =====================================================
-    // TOUCH SWIPE
-    // =====================================================
-
-    if (slides && slide.length > 1) {
-
-        let startX = 0;
-        let currentX = 0;
-
-        const threshold = 50;
-
-        slides.addEventListener("touchstart", (e) => {
-
-            startX = e.touches[0].clientX;
-            currentX = startX;
-
-        }, { passive: true });
-
-        slides.addEventListener("touchmove", (e) => {
-
-            currentX = e.touches[0].clientX;
-
-        }, { passive: true });
-
-        slides.addEventListener("touchend", () => {
-
-            const diff = currentX - startX;
-
-            if (Math.abs(diff) > threshold) {
-
-                if (diff < 0) {
-                    index = (index + 1) % slide.length;
-                } else {
-                    index = (index - 1 + slide.length) % slide.length;
-                }
-
-                updateSlide();
-
-            }
-
-            startX = 0;
-            currentX = 0;
-
-        });
-
-    }
-
     updateSlide();
 
 
