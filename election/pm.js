@@ -1,25 +1,36 @@
 let pm = { candidates: [] };  // ข้อมูลจาก pm.json
 
-function pmCard(person, index) {
-    const label = `แคนดิเดตนายกฯ คนที่\u00a0${person.order}`;
-    const photo = el('div', 'pm-photo', el('span', 'rank', String(person.order)));
+function pmProfile(person) {
+    const photo = el('div', 'pm-photo', icon('person-fill'));
     if (person.photo) {
         const image = el('img');
         image.src = person.photo;
-        image.alt = '';
+        image.alt = person.name;
+        image.onload = () => photo.firstChild.matches('i') && photo.firstChild.remove();
         image.onerror = () => image.remove();
         photo.append(image);
     }
 
-    const info = el('div', 'pm-info', el('strong', '', person.name));
-    if (person.nickname) info.append(el('span', '', person.nickname));
-    if (person.vision) info.append(el('p', '', person.vision));
-    info.append(el('em', '', 'ดูประวัติ ', icon('arrow-right')));
+    const info = el('div', 'pm-info',
+        el('p', 'pm-tag', 'แคนดิเดตนายกรัฐมนตรี'),
+        el('h1', '', person.name));
+    if (person.nickname) info.append(el('p', 'pm-nick', person.nickname));
+    if (pm.number != null) info.append(el('p', 'pm-vote', 'เลือกเบอร์', el('b', '', String(pm.number))));
+    if (person.vision) info.append(el('blockquote', '', person.vision));
 
-    const card = el('button', 'pm-card', photo, info);
-    card.style.setProperty('--i', index);
-    card.onclick = () => openModal(label, person, pm.number);
-    return card;
+    const sections = [
+        ['ประวัติการทำงาน', 'work', 'briefcase'],
+        ['ประวัติการศึกษา', 'education', 'book'],
+    ];
+    for (const [title, key, iconName] of sections) {
+        const items = [].concat(person[key] ?? []);
+        if (!items.length) continue;
+        const list = el('ul', '', ...items.map(text => el('li', '', icon(iconName), el('span', '', text))));
+        info.append(el('section', '', el('h2', '', title), list));
+    }
+
+    [...info.children].forEach((child, i) => child.style.setProperty('--i', i));
+    return el('article', 'pm-profile', photo, info);
 }
 
 function render() {
@@ -27,7 +38,7 @@ function render() {
         .filter(p => p?.name)
         .sort((a, b) => a.order - b.order);
     const empty = el('p', 'empty', 'ไม่มีผู้สมัคร');
-    $('pm').replaceChildren(...(people.length ? people.map(pmCard) : [empty]));
+    $('pm').replaceChildren(...(people.length ? people.map(pmProfile) : [empty]));
 }
 
 function load(json) {

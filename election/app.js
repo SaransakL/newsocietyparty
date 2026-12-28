@@ -96,10 +96,45 @@ const dots = svgEl('g', {}, svg);
 for (const p of MAP) {
     p.el = svgEl('path', { d: p.d, class: 'prov' }, shapes);
     p.el.onclick = () => moved || select(p);
-    const size = Math.max(5, Math.min(22, Math.sqrt(p.a) / 6));
-    svgEl('text', { x: p.x, y: p.y, 'font-size': size }, labels).textContent =
-        p.n === 'กรุงเทพมหานคร' ? 'กรุงเทพฯ' : p.n;
+    p.label = svgEl('text', { x: p.x, y: p.y }, labels);
+    p.label.textContent = p.n === 'กรุงเทพมหานคร' ? 'กรุงเทพฯ' : p.n;
 }
+
+// ปรับขนาดชื่อจังหวัดให้พอดีกับพื้นที่ และไม่ทับกัน (จังหวัดใหญ่ได้วางก่อน)
+function layoutLabels() {
+    const placed = [];
+    const hits = box => placed.some(o =>
+        box.x < o.x + o.width && o.x < box.x + box.width &&
+        box.y < o.y + o.height && o.y < box.y + box.height);
+
+    for (const p of [...MAP].sort((a, b) => b.a - a.a)) {
+        const text = p.label;
+        text.setAttribute('y', p.y);
+        text.setAttribute('font-size', 10);
+        const widthPerSize = text.getBBox().width / 10;
+        const room = (p.b[2] - p.b[0]) * .82;
+        let size = Math.max(3, Math.min(17, Math.sqrt(p.a) / 6, room / widthPerSize));
+
+        const offsets = [0, -.8, .8, -1.6, 1.6, -2.4, 2.4];
+        let box, found = false;
+        while (!found) {
+            text.setAttribute('font-size', size);
+            for (const offset of offsets) {
+                text.setAttribute('y', p.y + offset * size);
+                box = text.getBBox();
+                if (!hits(box)) { found = true; break; }
+            }
+            if (!found) {
+                if (size <= 2) break;
+                size *= .9;
+            }
+        }
+        placed.push(box);
+    }
+}
+layoutLabels();
+document.fonts.ready.then(layoutLabels);
+document.fonts.addEventListener('loadingdone', layoutLabels); // วัดใหม่เมื่อฟอนต์มาถึง
 
 function drawDots() {
     dots.replaceChildren();
@@ -109,7 +144,7 @@ function drawDots() {
     const columns = Math.ceil(Math.sqrt(province.s * 1.5));
     const rows = Math.ceil(province.s / columns);
     const r = (svg.clientWidth > 760 ? 24 : 15) * unit;
-    const gap = r * 2.35;
+    const gap = r * 2.8; // เว้นพอให้ปุ่มที่ขยายแล้วไม่ทับปุ่มข้างๆ
     const cx = (province.b[0] + province.b[2]) / 2;
     const cy = (province.b[1] + province.b[3]) / 2;
 
@@ -148,16 +183,23 @@ function drawDots() {
         dot.onkeydown = e => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
         };
-        // ดันปุ่มที่ชี้อยู่ขึ้นบนสุด โดยย้ายตัวอื่นแทน อนิเมชั่นจะได้ไม่สะดุด
-        dot.onpointerenter = () => {
-            while (dot.nextSibling) dots.insertBefore(dot.nextSibling, dot);
-        };
+        // พื้นที่รับเมาส์ขนาดคงที่ ไม่ขยายตามอนิเมชั่น จึงไม่สั่นตรงขอบ
+        svgEl('circle', { cx: x, cy: y, r, class: 'hit' }, dot);
     }
     markZone();
 }
 
 function markZone() {
     for (const dot of dots.children) dot.classList.toggle('sel', Number(dot.dataset.zone) === zone);
+}
+
+// จังหวัดที่มีผู้สมัครอย่างน้อยหนึ่งเขตเป็นสีเขียว ที่เหลือเป็นสีขาว
+function markProvinces() {
+    for (const p of MAP) {
+        const has = Object.keys(data[p.n] ?? {})
+            .some(z => z >= 1 && z <= p.s && candidates(p.n, z).length);
+        p.el.classList.toggle('has', has);
+    }
 }
 
 /* ===== รายการด้านซ้าย ===== */
@@ -234,6 +276,7 @@ function select(next, nextZone = null) {
     goal = null;
     $('q').value = '';
     for (const p of MAP) p.el.classList.toggle('on', p === next);
+    if (next) shapes.append(next.el); // วาดทับเพื่อนบ้าน ให้เห็นเส้นขอบครบ
     svg.classList.toggle('picked', Boolean(next));
     renderTitle();
     renderList();
@@ -337,6 +380,7 @@ addEventListener('resize', () => {
 function load(json) {
     data = json;
     $('load').hidden = true;
+    markProvinces();
     renderList();
     drawDots();
 }
