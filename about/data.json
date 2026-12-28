@@ -31,9 +31,21 @@
         "image": "/assets/member/สุจิตตรา.png"
     },
     {
+        "firstName": "เลดี้ ดุ๋ย",
+        "lastName": "ตุ๋ยตูดหมา",
+        "position": "นายทะเบียนสมาชิกพรรค",
+        "image": "/assets/member/กมลา.png"
+    },
+    {
         "firstName": "ศิวากร",
         "lastName": "วนวงกลม",
         "position": "โฆษกพรรค",
         "image": "/assets/member/ศิวากร.png"
+    },
+    {
+        "firstName": "นรินทร์วรัชญ์ ",
+        "lastName": "วนวงรี",
+        "position": "รองโฆษกพรรค",
+        "image": "/assets/member/profile-placehold.png"
     }
 ]
