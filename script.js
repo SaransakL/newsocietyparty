@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (type === "latest") {
 
                 const latestNews =
-                    news.slice(0, 3);
+                    news.slice(0, 6);
 
                 container.innerHTML =
                     latestNews
