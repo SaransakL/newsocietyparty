@@ -1,0 +1,33 @@
+
+[
+    {
+        "firstName": "เลดี้ ดุ๋ย",
+        "lastName": "ตุ๋ยตูดหมา",
+        "district": "กรุงเทพมหานคร เขต 18",
+        "image": "/assets/member/กมลา.png"
+    },
+    {
+        "firstName": "สุจิตตรา",
+        "lastName": "ธรรมรูตูด",
+        "district": "กรุงเทพมหานคร เขต 20",
+        "image": "/assets/member/สุจิตตรา.png"
+    },
+    {
+        "firstName": "ศิวากร",
+        "lastName": "วนวงกลม",
+        "district": "เชียงใหม่ เขต 3",
+        "image": "/assets/member/ศิวากร.png"
+    },
+    {
+        "firstName": "ศมุหภพ",
+        "lastName": "ณ ภพภูมิทุติภพ",
+        "district": "นครศรีธรรมราช เขต 4",
+        "image": "/assets/member/ศมุหภพ.png"
+    },
+    {
+        "firstName": "เสกสรรค์",
+        "lastName": "ธรรมรูตูด",
+        "district": "พิษณุโลก เขต 4",
+        "image": "/assets/member/เสกสรรค์.png"
+    }
+]

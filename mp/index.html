@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#8fff00">
+
+    <meta property="og:title" content="สมาชิกสภาผู้แทนราษฎร - พรรคสังคมใหม่">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://newsocietyparty.vercel.app/">
+    <meta property="og:image" content="https://newsocietyparty.vercel.app/assets/thumbnail.png">
+    <meta property="og:site_name" content="พรรคสังคมใหม่">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="สมาชิกสภาผู้แทนราษฎร - พรรคสังคมใหม่">
+    <meta name="twitter:image" content="https://newsocietyparty.vercel.app/assets/thumbnail.png">
+
+    <title>สมาชิกสภาผู้แทนราษฎร - พรรคสังคมใหม่</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="shortcut icon" href="/assets/favicon.png" type="image/png">
+
+    <script src="/script.js"></script>
+</head>
+
+<body>
+
+    <header id="header"></header>
+
+    <main>
+
+        <!-- HEADER -->
+        <div class="section-header">
+            <h1>สมาชิกสภาผู้แทนราษฎรสังกัดพรรคสังคมใหม่</h1>
+        </div>
+
+
+        <!-- PARTY LIST -->
+        <section class="mp-section">
+
+            <div class="section-header">
+                <h2>สมาชิกสภาผู้แทนราษฎรแบบบัญชีรายชื่อ</h2>
+            </div>
+
+            <div class="profile-grid" id="mp-party-list">
+                <p class="loading">กำลังโหลดข้อมูล...</p>
+            </div>
+
+        </section>
+
+
+        <!-- DISTRICT -->
+        <section class="mp-section">
+
+            <div class="section-header">
+                <h2>สมาชิกสภาผู้แทนราษฎรแบบแบ่งเขต</h2>
+            </div>
+
+            <div class="profile-grid" id="mp-district">
+                <p class="loading">กำลังโหลดข้อมูล...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer id="footer"></footer>
+
+
+    <script>
+
+        // =====================================================
+        // LOAD DISTRICT MEMBERS
+        // =====================================================
+
+        async function loadDistrictMembers() {
+
+            const container = document.getElementById("mp-district");
+
+            if (!container) return;
+
+            try {
+
+                const response = await fetch("dataDistrict.json");
+
+                if (!response.ok) {
+                    throw new Error("ไม่สามารถโหลดข้อมูล ส.ส. แบบแบ่งเขตได้");
+                }
+
+                const members = await response.json();
+
+                container.innerHTML = "";
+
+                members.forEach((member) => {
+
+                    const card = document.createElement("div");
+                    card.className = "profile-card";
+
+                    const image = document.createElement("img");
+                    image.src = member.image;
+                    image.alt = `${member.firstName} ${member.lastName}`;
+
+                    const heading = document.createElement("h3");
+                    heading.append(
+                        document.createTextNode(member.firstName)
+                    );
+
+                    heading.appendChild(document.createElement("br"));
+
+                    const lastName = document.createElement("span");
+                    lastName.textContent = member.lastName;
+
+                    heading.appendChild(lastName);
+
+                    const district = document.createElement("p");
+                    district.textContent = member.district;
+
+                    heading.appendChild(district);
+
+                    card.append(image, heading);
+
+                    container.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                console.error(error);
+
+                container.innerHTML = `
+                    <p class="load-error">
+                        ไม่สามารถโหลดข้อมูล ส.ส. แบบแบ่งเขตได้
+                    </p>
+                `;
+
+            }
+
+        }
+
+
+        // =====================================================
+        // LOAD PARTY LIST MEMBERS
+        // =====================================================
+
+        async function loadPartyListMembers() {
+
+            const container = document.getElementById("mp-party-list");
+
+            if (!container) return;
+
+            try {
+
+                const response = await fetch("dataPartyList.json");
+
+                if (!response.ok) {
+                    throw new Error("ไม่สามารถโหลดข้อมูล ส.ส. แบบบัญชีรายชื่อได้");
+                }
+
+                const members = await response.json();
+
+                container.innerHTML = "";
+
+                members.forEach((member) => {
+
+                    const card = document.createElement("div");
+                    card.className = "profile-card";
+
+                    const image = document.createElement("img");
+                    image.src = member.image;
+                    image.alt = `${member.firstName} ${member.lastName}`;
+
+                    const heading = document.createElement("h3");
+
+                    heading.append(
+                        document.createTextNode(member.firstName)
+                    );
+
+                    heading.appendChild(document.createElement("br"));
+
+                    const lastName = document.createElement("span");
+                    lastName.textContent = member.lastName;
+
+                    heading.appendChild(lastName);
+
+                    card.append(image, heading);
+
+                    container.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                console.error(error);
+
+                container.innerHTML = `
+                    <p class="load-error">
+                        ไม่สามารถโหลดข้อมูล ส.ส. แบบบัญชีรายชื่อได้
+                    </p>
+                `;
+
+            }
+
+        }
+
+
+        // =====================================================
+        // INITIALIZE
+        // =====================================================
+
+        loadDistrictMembers();
+        loadPartyListMembers();
+
+    </script>
+
+</body>
+</html>

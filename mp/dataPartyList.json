@@ -1,0 +1,28 @@
+
+[
+    {
+        "firstName": "ชินวัตร",
+        "lastName": "ธรรมรูตูด",
+        "image": "/assets/member/ชินวัตร.png"
+    },
+    {
+        "firstName": "ชัยชนก",
+        "lastName": "ชิดซ้าย",
+        "image": "/assets/member/ชัยชนก.png"
+    },
+    {
+        "firstName": "นฤมล",
+        "lastName": "สินภิญโญวัฒน์",
+        "image": "/assets/member/profile-placehold.png"
+    },
+    {
+        "firstName": "ตัวตัน",
+        "lastName": "สเปิร์มนิวส์",
+        "image": "/assets/member/profile-placehold.png"
+    },
+    {
+        "firstName": "ศุภเจียว",
+        "lastName": "จะทำพัง",
+        "image": "/assets/member/profile-placehold.png"
+    }
+]
