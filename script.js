@@ -1413,4 +1413,97 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+
+/* =====================================================
+   COLOR PALETTE
+===================================================== */
+
+const colorTokens = [
+    // Brand Colors
+    ["--color-primary", "#8fff00"],
+    ["--color-primary-dark", "#66b800"],
+    ["--color-primary-light", "#b5ff66"],
+
+    ["--color-secondary", "#0088ff"],
+    ["--color-secondary-dark", "#006dcc"],
+    ["--color-secondary-light", "#66b5ff"],
+
+    // Neutral Colors
+    ["--color-black", "#000000"],
+    ["--color-black-soft", "#111111"],
+    ["--color-white", "#ffffff"],
+
+    ["--color-gray-100", "#f5f5f5"],
+    ["--color-gray-200", "#e5e5e5"],
+    ["--color-gray-300", "#cccccc"],
+    ["--color-gray-400", "#999999"],
+    ["--color-gray-500", "#666666"],
+    ["--color-gray-600", "#444444"],
+    ["--color-gray-700", "#2b2b2b"],
+    ["--color-gray-800", "#1a1a1a"],
+    ["--color-gray-900", "#0d0d0d"],
+];
+
+const colorGrid = document.getElementById("colorGrid");
+
+if (colorGrid) {
+
+    colorTokens.forEach(([name, hex]) => {
+
+        const card = document.createElement("div");
+        card.className = "color-card";
+
+        card.innerHTML = `
+            <div class="color-swatch"
+                style="background-color: ${hex}">
+            </div>
+
+            <div class="color-info">
+
+                <div class="color-name">${name}</div>
+
+                <span class="color-value">${hex.toUpperCase()}</span>
+
+                <button class="color-copy" type="button">
+                    <i class="bi bi-copy"></i>
+                    คัดลอกสี
+                </button>
+
+            </div>
+        `;
+
+        const button = card.querySelector(".color-copy");
+
+        button.addEventListener("click", async () => {
+
+            try {
+                await navigator.clipboard.writeText(hex.toUpperCase());
+
+                button.classList.add("copied");
+                button.innerHTML = `
+                    <i class="bi bi-check-lg"></i>
+                    คัดลอกแล้ว
+                `;
+
+                setTimeout(() => {
+                    button.classList.remove("copied");
+                    button.innerHTML = `
+                        <i class="bi bi-copy"></i>
+                        คัดลอกสี
+                    `;
+                }, 1500);
+
+            } catch (error) {
+                console.error("ไม่สามารถคัดลอกสีได้:", error);
+            }
+
+        });
+
+        colorGrid.appendChild(card);
+
+    });
+
+}
+
+
 });
