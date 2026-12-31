@@ -1,3 +1,5 @@
+window.location.href = "/maintenance.html";
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
@@ -147,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (type === "latest") {
 
                 const latestNews =
-                    news.slice(0, 6);
+                    news.slice(0, 3);
 
                 container.innerHTML =
                     latestNews

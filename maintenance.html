@@ -1,25 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
 
-<html>
-    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
+
+        @font-face {
+            font-family: "Helvetica LT Thai";
+            src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-Light.woff2") format("woff2");
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Helvetica LT Thai";
+            src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-Regular.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Helvetica LT Thai";
+            src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-Bold.woff2") format("woff2");
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Helvetica LT Thai";
+            src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-LightItalic.woff2") format("woff2");
+            font-weight: 300;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Helvetica LT Thai";
+            src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-Italic.woff2") format("woff2");
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Helvetica LT Thai";
+            src: url("/assets/typeface/HelveticaLTThai/HelveticaLTThai-BoldItalic.woff2") format("woff2");
+            font-weight: 700;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        ::selection {
+            background-color: #000;
+            color: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            background-color: #fff;
+            color: #000;
+            text-align: center;
+            font-family: "Helvetica LT Thai", sans-serif;
             margin: 0;
-            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
-        img {
-            width: 100%;
-            object-fit: cover;
+
+        .logo {
+            height: 72px;
+            width: auto;
+            object-fit: contain;
+            margin-bottom: 32px;
         }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            line-height: 1.4;
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        p {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        @media (max-width: 600px) {
+
+            h1 {
+                font-size: 24px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            .logo {
+                height: 64px;
+            }
+
+        }
+
     </style>
 </head>
 
 <body>
 
-<img src="/assets/maintenance.png" alt="maintenance">
+    <img src="/assets/logo.png" alt="พรรคสังคมใหม่" class="logo">
+
+    <h1>เว็บไซต์ปิดปรับปรุง<br>
+        จนถึงวันที่ 3 มกราคม 2570
+    </h1>
+
+    <p>ขออภัยในความไม่สะดวก</p>
 
 </body>
 
